@@ -1,5 +1,5 @@
 const CACHE = 'duty-v1';
-const ASSETS = ['./', './index.html', './data.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const ASSETS = ['./', './index.html', './data.json', './3-manifest.webmanifest', './5-icon-192.png', './6-icon-512.png', './7-icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
