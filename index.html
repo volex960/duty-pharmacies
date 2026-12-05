@@ -196,8 +196,10 @@ function render(){
       : p.hours ? '<span class="pill unk">'+esc(p.hours)+'</span>'
       : '<span class="pill unk">المواعيد غير معروفة</span>';
     const call = p.phone ? '<button class="round call" data-call="'+esc(p.phone)+'" aria-label="اتصال"><svg viewBox="0 0 24 24"><path d="M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1L21,20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z"/></svg></button>' : '';
+    const title = p.nv ? 'اسم يحتاج تأكيد' : p.name;
+    const nvtag = p.nv ? '<span class="pill unk">غير مؤكد</span>' : '';
     return '<article class="card" data-id="'+p.id+'">'
-      + '<div class="crow"><p class="cname">'+esc(p.name)+'</p>'
+      + '<div class="crow"><p class="cname">'+esc(title)+nvtag+'</p>'
       + (p.d >= 0 ? '<span class="pill dist">'+fmt(p.d)+'</span>' : '') + '</div>'
       + '<div class="meta">'+esc(meta)+'</div>'
       + '<div class="crow bottom">'+hours+'<span class="spacer"></span>'+call
@@ -224,7 +226,8 @@ function openDetail(p){
   const src = p.src === 'kz-dir' ? 'دليل كفر الزيات الطبي' : 'OpenStreetMap';
   $('#detail').innerHTML = '<div class="wrap">'
     + '<div class="topbar"><button class="iconbtn" onclick="closeSheet(\'detail\')"><svg viewBox="0 0 24 24"><path d="M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12z"/></svg></button><span class="t">تفاصيل الصيدلية</span></div>'
-    + '<div class="hero"><div class="hrow2"><div class="round" style="background:#0E3B31"><svg viewBox="0 0 24 24" style="fill:var(--accent)"><path d="M13,5h-2v4H7v2h4v4h2v-4h4v-2h-4z"/></svg></div><h2>'+esc(p.name)+'</h2></div>'
+    + '<div class="hero"><div class="hrow2"><div class="round" style="background:#0E3B31"><svg viewBox="0 0 24 24" style="fill:var(--accent)"><path d="M13,5h-2v4H7v2h4v4h2v-4h4v-2h-4z"/></svg></div><h2>'+esc(p.nv?'اسم يحتاج تأكيد':p.name)+'</h2></div>'
+    + (p.nv ? '<div class="addr" style="color:#FFB020">المصدر نشر الاسم بالإنجليزي بس، ومش بنخترع اسم عربي. لو تعرفه، صحّحه.</div>' : '')
     + '<div class="addr">'+esc([p.city,p.area].filter(Boolean).join('  ·  '))+'</div>'
     + '<div class="pills">'+d+'<span class="pill '+(is24(p)?'hours':'unk')+'">'+esc(status)+'</span></div></div>'
     + '<div style="height:16px"></div>'
@@ -250,7 +253,7 @@ $('#aboutBtn').onclick = () => {
     + '<div class="sect"><h3>الإعلان المدفوع</h3><p>الصيدليات هتقدر تدفع عشان تظهر الأول في نتايج البحث. الخدمة لسه مش مفعّلة، ومفيش أي صيدلية دفعت أو اتوعدت بحاجة.</p></div>'
     + '<div class="sect"><h3>بلّغ عن تصحيح</h3><p>لقيت رقم غلط أو صيدلية ناقصة؟ ابعت التصحيح على <a href="'+ISSUES+'">صفحة المشروع</a>.</p></div>'
     + '<div class="sect"><h3>الخصوصية</h3><p>موقعك بيتحسب على جهازك بس ومش بيتبعت لأي سيرفر. مفيش حساب، مفيش تتبع، مفيش إعلانات.</p></div>'
-    + '<div class="sect"><h3>نزّل التطبيق</h3><p>نسخة أندرويد (APK) مباشرة: <a href="8-duty-pharmacies-1.0.apk">8-duty-pharmacies-1.0.apk</a></p></div>'
+    + '<div class="sect"><h3>نزّل التطبيق</h3><p>نسخة أندرويد (APK) مباشرة: <a href="1-duty-pharmacies-1.1.apk">1-duty-pharmacies-1.1.apk</a></p></div>'
     + '<div class="foot">الإصدار 1.0 · VIZORA</div></div>';
   $('#about').classList.add('open');
   history.pushState({sheet:'about'},'');
