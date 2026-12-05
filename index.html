@@ -1,1 +1,269 @@
-
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صيدليات الحراسة — أقرب صيدلية مفتوحة دلوقتي</title>
+<meta name="theme-color" content="#0B1220">
+<meta name="description" content="صيدليات الحراسة: أقرب صيدلية مفتوحة دلوقتي في القاهرة والجيزة والإسكندرية والدقهلية والغربية. بيانات مفتوحة، شغال أوفلاين، ومن غير تسجيل.">
+<link rel="manifest" href="3-manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#0B1220; --surface:#141D2E; --surface2:#1C2740; --line:#243250;
+  --accent:#2AD9A6; --accent-dark:#0E3B31; --text:#F2F6FC; --muted:#8FA0B8; --dim:#6B7A92;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.6;overscroll-behavior-y:none}
+body{padding-bottom:24px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 0%,#0F2A33 0%,#0B1220 62%);transition:opacity .35s ease, visibility .35s}
+#splash.gone{opacity:0;visibility:hidden}
+.logo{width:108px;height:108px;border-radius:30px;background:var(--surface);border:1.5px solid rgba(42,217,166,.2);
+  display:grid;place-items:center;animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.logo svg{width:52px;height:52px;fill:var(--accent)}
+.brand{margin-top:22px;font-size:27px;font-weight:800;letter-spacing:.2px;animation:up .45s .14s both}
+.tag{margin-top:6px;color:var(--muted);font-size:13.5px;animation:up .45s .26s both}
+@keyframes up{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.loadbar{width:4px;height:4px;border-radius:2px;background:var(--accent);margin-top:34px;animation:grow 1.1s .3s cubic-bezier(.3,.8,.4,1) both}
+@keyframes grow{from{width:4px}to{width:120px}}
+header{padding:calc(16px + env(safe-area-inset-top)) 0 0}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:23px;margin:0;font-weight:800}
+.sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.iconbtn{width:38px;height:38px;border-radius:50%;background:var(--surface2);border:0;display:grid;place-items:center;color:var(--muted);cursor:pointer}
+.iconbtn svg{width:18px;height:18px;fill:currentColor}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--accent);color:#08131F;border-color:var(--accent);font-weight:800}
+.chips.small .chip{padding:6px 12px;font-size:12px;border-radius:16px}
+.search{margin-top:14px;height:46px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  display:flex;align-items:center;gap:8px;padding:0 12px}
+.search svg{width:18px;height:18px;fill:var(--muted);flex:0 0 auto}
+.search input{flex:1;background:0;border:0;outline:0;color:var(--text);font:inherit;font-size:13.5px}
+.search input::placeholder{color:var(--muted)}
+.stats{color:var(--muted);font-size:11px;margin:12px 0 4px}
+main{padding:10px 0 24px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;cursor:pointer;
+  transition:transform .12s ease, border-color .12s}
+.card:active{transform:scale(.99);border-color:#2f4368}
+.crow{display:flex;align-items:flex-start;gap:8px}
+.cname{font-size:15.5px;font-weight:800;flex:1;margin:0}
+.pill{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:8px;white-space:nowrap}
+.pill.dist{background:var(--accent-dark);color:var(--accent)}
+.pill.hours{background:var(--surface2);color:var(--accent)}
+.pill.unk{background:var(--surface2);color:var(--dim)}
+.meta{color:var(--muted);font-size:11.5px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow.bottom{margin-top:11px;align-items:center;gap:8px}
+.round{width:38px;height:38px;border-radius:50%;background:var(--surface2);border:0;display:grid;place-items:center;cursor:pointer}
+.round svg{width:18px;height:18px}
+.round.call svg{fill:var(--accent)} .round.map svg{fill:var(--text)}
+.spacer{flex:1}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty svg{width:56px;height:56px;fill:#2b3a55;margin-bottom:10px}
+.btn{display:block;width:100%;padding:15px;border-radius:16px;border:0;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-align:center}
+.btn.primary{background:var(--accent);color:#08131F}
+.btn.ghost{background:var(--surface);color:var(--text);border:1.2px solid var(--line)}
+.btn[disabled]{background:var(--surface2);color:var(--muted)}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:none;padding-bottom:40px}
+.sheet.open{display:block;animation:slide .24s ease both}
+@keyframes slide{from{transform:translateX(-4%);opacity:.4}to{transform:translateX(0);opacity:1}}
+.topbar{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 0 0}
+.topbar .t{color:var(--muted);font-size:14px}
+.hero{margin-top:16px;border-radius:22px;padding:18px;background:linear-gradient(180deg,#141D2E,#111A2A);border:1px solid var(--line)}
+.hero .hrow2{display:flex;align-items:center;gap:12px}
+.hero h2{margin:0;font-size:19px;font-weight:800}
+.hero .addr{color:var(--muted);font-size:12.5px;margin-top:10px}
+.pills{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.note{margin-top:20px;background:var(--surface);border-radius:16px;padding:13px 14px;color:var(--muted);font-size:11.5px}
+.note b{color:var(--text);font-weight:700}
+.sect{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.sect h3{margin:0;color:var(--accent);font-size:13.5px}
+.sect p{margin:6px 0 0;color:#C9D4E4;font-size:12.5px;line-height:1.75}
+.coverow{display:flex;justify-content:space-between;padding:9px 0;font-size:13px;border-bottom:1px solid #1b263c}
+.coverow:last-child{border-bottom:0}
+.coverow span:last-child{color:var(--muted);font-size:11.5px}
+.install{position:fixed;bottom:16px;inset-inline:16px;z-index:45;background:var(--accent);color:#08131F;border-radius:16px;
+  padding:14px;font-weight:800;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45);display:none;cursor:pointer}
+.install.show{display:block}
+.foot{color:var(--dim);font-size:11px;text-align:center;margin-top:18px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12.34,2.02C6.59,1.82 2,6.42 2,12c0,5.52 4.48,10 10,10 3.71,0 6.93,-2.02 8.66,-5.02 -7.51,0.61 -11.4,-6.53 -8.32,-14.96z"/></svg></div>
+  <div class="brand">صيدليات الحراسة</div>
+  <div class="tag">أقرب صيدلية مفتوحة دلوقتي</div>
+  <div class="loadbar"></div>
+</div>
+<div id="app">
+  <div class="wrap">
+    <header>
+      <div class="hrow">
+        <div><h1>صيدليات الحراسة</h1><div class="sub">أقرب صيدلية مفتوحة دلوقتي</div></div>
+        <button class="iconbtn" id="aboutBtn" aria-label="عن التطبيق"><svg viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM13,17h-2v-6h2v6zM13,9h-2L11,7h2v2z"/></svg></button>
+      </div>
+      <div class="chips" id="govChips"></div>
+      <div class="chips small" id="cityChips"></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><path d="M15.5,14h-0.79l-0.28,-0.27C15.41,12.59 16,11.11 16,9.5 16,5.91 13.09,3 9.5,3S3,5.91 3,9.5 5.91,16 9.5,16c1.61,0 3.09,-0.59 4.23,-1.57l0.27,0.28v0.79l5,4.99L20.49,19l-4.99,-5zM9.5,14C7.01,14 5,11.99 5,9.5S7.01,5 9.5,5 14,7.01 14,9.5 11.99,14 9.5,14z"/></svg>
+        <input id="q" placeholder="دوّر باسم صيدلية أو منطقة" autocomplete="off">
+      </div>
+      <div class="stats" id="stats">بيتم تحميل البيانات…</div>
+    </header>
+    <main id="list"></main>
+  </div>
+</div>
+<div class="sheet" id="detail"></div>
+<div class="sheet" id="about"></div>
+<div class="install" id="installBtn">ثبّت التطبيق على الشاشة الرئيسية</div>
+<script>
+const $ = s => document.querySelector(s);
+let DATA = null, gov = 'cairo', city = null, q = '', me = null, installEv = null;
+const ISSUES = 'https://github.com/volex960/duty-pharmacies/issues/new';
+fetch('data.json').then(r => r.json()).then(d => {
+  DATA = d;
+  const gs = d.governorates.slice().sort((a,b) => b.count - a.count);
+  if (!gs.find(g => g.id === gov)) gov = gs[0].id;
+  renderGovs(); renderCities(); render();
+}).catch(() => { $('#stats').textContent = 'مفيش بيانات — التطبيق محتاج أول تحميل وهو متصل.'; });
+function renderGovs(){
+  const box = $('#govChips'); box.innerHTML = '';
+  DATA.governorates.slice().sort((a,b)=>b.count-a.count).forEach(g => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (g.id === gov ? ' on' : '');
+    b.textContent = g.name;
+    b.onclick = () => { gov = g.id; city = null; renderGovs(); renderCities(); render(); };
+    box.appendChild(b);
+  });
+}
+function citiesOf(g){
+  const m = new Map();
+  DATA.pharmacies.filter(p => p.gov === g).forEach(p => { if (p.city) m.set(p.city, (m.get(p.city)||0)+1); });
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+}
+function renderCities(){
+  const box = $('#cityChips'); box.innerHTML = '';
+  const all = document.createElement('button');
+  all.className = 'chip' + (city === null ? ' on' : ''); all.textContent = 'كل المناطق';
+  all.onclick = () => { city = null; renderCities(); render(); };
+  box.appendChild(all);
+  citiesOf(gov).forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (c === city ? ' on' : ''); b.textContent = c;
+    b.onclick = () => { city = c; renderCities(); render(); };
+    box.appendChild(b);
+  });
+}
+function dist(a,b,c,d){
+  if (c == null || d == null) return -1;
+  const R=6371, p=Math.PI/180;
+  const x=0.5-Math.cos((c-a)*p)/2+Math.cos(a*p)*Math.cos(c*p)*(1-Math.cos((d-b)*p))/2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+function fmt(d){ return d < 1 ? Math.round(d*1000)+' م' : d.toFixed(1)+' كم'; }
+function is24(p){ return p.hours && (p.hours.includes('24/7') || p.hours.includes('24:00-24:00')); }
+function rows(){
+  let out = DATA.pharmacies.filter(p => p.gov === gov);
+  if (city) out = out.filter(p => p.city === city);
+  if (q) { const s = q.toLowerCase(); out = out.filter(p => (p.name+' '+p.area+' '+p.city).toLowerCase().includes(s)); }
+  out = out.map(p => Object.assign({}, p, {d: me ? dist(me[0], me[1], p.lat, p.lon) : -1}));
+  out.sort((a,b) => (a.d>=0 && b.d>=0) ? a.d-b.d : (a.d>=0 ? -1 : b.d>=0 ? 1 : a.name.localeCompare(b.name)));
+  return out;
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function render(){
+  const g = DATA.governorates.find(x => x.id === gov) || {name:'', count:0};
+  const n = DATA.pharmacies.filter(p => p.gov === gov).length;
+  $('#stats').textContent = n + ' صيدلية في ' + g.name + '  ·  آخر تحديث 5 ديسمبر 2026  ·  التغطية ناقصة';
+  const list = $('#list'); const rs = rows();
+  if (!rs.length) {
+    list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><path d="M12.34,2.02C6.59,1.82 2,6.42 2,12c0,5.52 4.48,10 10,10 3.71,0 6.93,-2.02 8.66,-5.02 -7.51,0.61 -11.4,-6.53 -8.32,-14.96z"/></svg><div>مفيش صيدليات في المنطقة دي لسه</div><div style="font-size:12px;margin-top:6px">غيّر المحافظة أو ابعتلنا تصحيح</div></div>';
+    return;
+  }
+  list.innerHTML = rs.map(p => {
+    const meta = [p.city, p.area].filter(Boolean).join('  ·  ');
+    const hours = is24(p) ? '<span class="pill hours">٢٤ ساعة</span>'
+      : p.hours ? '<span class="pill unk">'+esc(p.hours)+'</span>'
+      : '<span class="pill unk">المواعيد غير معروفة</span>';
+    const call = p.phone ? '<button class="round call" data-call="'+esc(p.phone)+'" aria-label="اتصال"><svg viewBox="0 0 24 24"><path d="M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1L21,20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z"/></svg></button>' : '';
+    return '<article class="card" data-id="'+p.id+'">'
+      + '<div class="crow"><p class="cname">'+esc(p.name)+'</p>'
+      + (p.d >= 0 ? '<span class="pill dist">'+fmt(p.d)+'</span>' : '') + '</div>'
+      + '<div class="meta">'+esc(meta)+'</div>'
+      + '<div class="crow bottom">'+hours+'<span class="spacer"></span>'+call
+      + '<button class="round map" data-map="'+p.id+'" aria-label="اتجاهات"><svg viewBox="0 0 24 24"><path d="M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zM12,11.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z"/></svg></button>'
+      + '</div></article>';
+  }).join('');
+}
+function byId(id){ return DATA.pharmacies.find(p => p.id === +id); }
+function nav(p){
+  if (p.lat != null) window.open('geo:'+p.lat+','+p.lon+'?q='+p.lat+','+p.lon+'('+encodeURIComponent(p.name)+')','_blank');
+  else window.open('https://www.google.com/maps/search/'+encodeURIComponent(p.name+' '+p.city+' '+(p.area||'')+' مصر'),'_blank');
+}
+document.addEventListener('click', e => {
+  const call = e.target.closest('[data-call]');
+  if (call) { e.stopPropagation(); location.href = 'tel:'+call.dataset.call; return; }
+  const map = e.target.closest('[data-map]');
+  if (map) { e.stopPropagation(); nav(byId(map.dataset.map)); return; }
+  const card = e.target.closest('.card');
+  if (card) openDetail(byId(card.dataset.id));
+});
+function openDetail(p){
+  const status = is24(p) ? 'مفتوح ٢٤ ساعة' : (p.hours || 'المواعيد غير معروفة');
+  const d = p.d >= 0 ? '<span class="pill dist">'+fmt(p.d)+' منك</span>' : '';
+  const src = p.src === 'kz-dir' ? 'دليل كفر الزيات الطبي' : 'OpenStreetMap';
+  $('#detail').innerHTML = '<div class="wrap">'
+    + '<div class="topbar"><button class="iconbtn" onclick="closeSheet(\'detail\')"><svg viewBox="0 0 24 24"><path d="M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12z"/></svg></button><span class="t">تفاصيل الصيدلية</span></div>'
+    + '<div class="hero"><div class="hrow2"><div class="round" style="background:#0E3B31"><svg viewBox="0 0 24 24" style="fill:var(--accent)"><path d="M13,5h-2v4H7v2h4v4h2v-4h4v-2h-4z"/></svg></div><h2>'+esc(p.name)+'</h2></div>'
+    + '<div class="addr">'+esc([p.city,p.area].filter(Boolean).join('  ·  '))+'</div>'
+    + '<div class="pills">'+d+'<span class="pill '+(is24(p)?'hours':'unk')+'">'+esc(status)+'</span></div></div>'
+    + '<div style="height:16px"></div>'
+    + (p.phone ? '<a class="btn primary" href="tel:'+esc(p.phone)+'" style="text-decoration:none">اتصل بالصيدلية</a>'
+               : '<button class="btn" disabled>الرقم غير متوفر</button>')
+    + '<div style="height:10px"></div><button class="btn ghost" onclick="navById('+p.id+')">الاتجاهات على الخريطة</button>'
+    + '<div class="note"><b>المصدر:</b> '+src+'  ·  آخر تحديث 5 ديسمبر 2026<br>البيانات أولية وممكن تكون ناقصة أو قديمة. أكّد التليفون قبل ما تتحرك.</div>'
+    + '<div style="height:12px"></div><a class="btn ghost" style="text-decoration:none" href="'+ISSUES+'?title='+encodeURIComponent('تصحيح بيانات: '+p.name)+'&body='+encodeURIComponent('الصيدلية: '+p.name+'\nالمحافظة: '+p.gov+'\nالمدينة: '+p.city+'\nالعنوان: '+(p.area||'')+'\nالتليفون الحالي: '+p.phone+'\n\nالتصحيح المطلوب:\n')+'">بلّغ عن تصحيح</a>'
+    + '</div>';
+  $('#detail').classList.add('open');
+  history.pushState({sheet:'detail'},'');
+}
+function navById(id){ nav(byId(id)); }
+function closeSheet(which){ $('#'+which).classList.remove('open'); }
+$('#aboutBtn').onclick = () => {
+  const cov = DATA.governorates.slice().sort((a,b)=>b.count-a.count).map(g =>
+    '<div class="coverow"><span>'+esc(g.name)+'</span><span>'+g.count+' صيدلية · ناقصة</span></div>').join('');
+  $('#about').innerHTML = '<div class="wrap">'
+    + '<div class="topbar"><button class="iconbtn" onclick="closeSheet(\'about\')"><svg viewBox="0 0 24 24"><path d="M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12z"/></svg></button><span class="t">عن التطبيق والبيانات</span></div>'
+    + '<div class="sect"><h3>إيه ده؟</h3><p>صيدليات الحراسة بيساعدك تلاقي صيدلية قريبة منك في أي وقت، وخصوصاً بالليل. شغال أوفلاين بعد أول تشغيل، ومن غير تسجيل ولا حساب.</p></div>'
+    + '<div class="sect"><h3>منين البيانات؟</h3><p>الأسماء والمواقع والأرقام من OpenStreetMap (رخصة ODbL) ومن دليل كفر الزيات الطبي. الأرقام والمواعيد زي ما المصدر منشورها، وممكن تكون قديمة. إحنا مش بنخترع بيانات.</p></div>'
+    + '<div class="sect"><h3>التغطية</h3><p>القوائم لسه مش كاملة. بنكمّل محافظة محافظة:</p>'+cov+'</div>'
+    + '<div class="sect"><h3>الإعلان المدفوع</h3><p>الصيدليات هتقدر تدفع عشان تظهر الأول في نتايج البحث. الخدمة لسه مش مفعّلة، ومفيش أي صيدلية دفعت أو اتوعدت بحاجة.</p></div>'
+    + '<div class="sect"><h3>بلّغ عن تصحيح</h3><p>لقيت رقم غلط أو صيدلية ناقصة؟ ابعت التصحيح على <a href="'+ISSUES+'">صفحة المشروع</a>.</p></div>'
+    + '<div class="sect"><h3>الخصوصية</h3><p>موقعك بيتحسب على جهازك بس ومش بيتبعت لأي سيرفر. مفيش حساب، مفيش تتبع، مفيش إعلانات.</p></div>'
+    + '<div class="sect"><h3>نزّل التطبيق</h3><p>نسخة أندرويد (APK) مباشرة: <a href="8-duty-pharmacies-1.0.apk">8-duty-pharmacies-1.0.apk</a></p></div>'
+    + '<div class="foot">الإصدار 1.0 · VIZORA</div></div>';
+  $('#about').classList.add('open');
+  history.pushState({sheet:'about'},'');
+};
+window.addEventListener('popstate', () => { closeSheet('detail'); closeSheet('about'); });
+$('#q').addEventListener('input', e => { q = e.target.value.trim(); render(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('4-sw.js').catch(()=>{});
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; $('#installBtn').classList.add('show'); });
+$('#installBtn').onclick = async () => { if (!installEv) return; installEv.prompt(); installEv = null; $('#installBtn').classList.remove('show'); };
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(p => { me = [p.coords.latitude, p.coords.longitude]; if (DATA) render(); }, () => {}, {timeout: 8000, maximumAge: 600000});
+}
+setTimeout(() => $('#splash').classList.add('gone'), 1450);
+</script>
+</body>
+</html>
